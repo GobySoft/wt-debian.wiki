@@ -4,3 +4,8 @@ To cross-compile the remaining the packages after the CircleCI job completes, we
 ```
 apt-get source witty
 ```
+
+Create pbuilder chroots if they don't exist
+```
+for arch in armhf arm64; do for distro in xenial bionic stretch; do pbuilder-dist $distro $arch create; done; done
+```
