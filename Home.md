@@ -15,11 +15,6 @@ sudo sbuild-createchroot --include=eatmydata,ccache,gnupg --arch $ARCH $DISTRO /
 done
 done
 ```
-Log-in and add to /etc/apt/sources.list:
-```
-bionic-updates
-bionic-security
-```
 
 Mount build dir as tmpfs (add to /etc/fstab)
 ```
@@ -30,11 +25,15 @@ Get source
 ```
 apt-get source witty/bionic
 apt-get source witty/xenial
+apt-get source witty/stretch
 
 ```
 
 Build
 ```
-sbuild --arch=arm64 -d bionic witty_3.3.12+dfsg-3~ubuntu18.04.1.dsc
+export ARCH=arm64
+export DIST=bionic
+sudo sbuild-update --arch $ARCH -d $DIST 
+sbuild --arch $ARCH -d $DIST witty_3.3.12+dfsg-4~ubuntu18.04.1.dsc -k19478082E2F8D3FE
 ```
 
