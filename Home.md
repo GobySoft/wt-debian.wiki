@@ -34,6 +34,7 @@ Build
 export ARCH=arm64
 export DIST=bionic
 sudo sbuild-update --arch $ARCH -d $DIST 
-sbuild --arch $ARCH -d $DIST witty_3.3.12+dfsg-4~ubuntu18.04.1.dsc -k19478082E2F8D3FE
+sbuild --arch $ARCH -d $DIST witty_3.3.12+dfsg-4~*.dsc -k19478082E2F8D3FE
 ```
 
+Had to remove "libmysqclient-dev" from `debian/control` for stretch build.
