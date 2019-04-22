@@ -38,3 +38,8 @@ sbuild --arch $ARCH -d $DIST witty_3.3.12+dfsg-4~*.dsc -k19478082E2F8D3FE
 ```
 
 Had to remove "libmysqclient-dev" from `debian/control` for stretch build.
+
+Upload
+```
+dput gobysoft-continuous *.changes
+dput gobysoft-release *.changes
